@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Initialize Google Tag Manager once in RootShell using the shared GTM snippet; keep its noscript iframe in the body and do not add separate page-level tags or manual page-view events, to avoid duplicate tracking.
 - The "Qualche info" tiles (CommunityStats) and the "I due progetti" comparison (CommunityExtras, under the FAQ) both render from ECOSYSTEM in site-config; keep stable facts and project links centralized so the two presentations agree.
 - Sitemap URLs derive from router staticData.sitemap decisions via src/lib/sitemap.ts and /sitemap.xml, using SITE.url; omit lastmod without page-specific content timestamps so future routes stay explicit and dates remain accurate.
 - Community FAQ copy lives in site-config; browser-only sharing and clipboard actions remain client event handlers to avoid server dependencies.

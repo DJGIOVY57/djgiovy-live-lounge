@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CustomCursor } from "@/components/landing/CustomCursor";
 import { ScrollDock } from "@/components/landing/ScrollDock";
+import { GOOGLE_TAG_MANAGER_ID, GOOGLE_TAG_MANAGER_SCRIPT } from "@/lib/google-tag-manager";
 
 function NotFoundComponent() {
   return (
@@ -119,9 +120,19 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="it">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG_MANAGER_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`}
+            height="0"
+            width="0"
+            className="hidden border-0"
+            title="Google Tag Manager"
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
