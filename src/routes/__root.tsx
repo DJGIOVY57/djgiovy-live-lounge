@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CustomCursor } from "@/components/landing/CustomCursor";
 import { ScrollDock } from "@/components/landing/ScrollDock";
 import { GOOGLE_TAG_MANAGER_ID, GOOGLE_TAG_MANAGER_SCRIPT } from "@/lib/google-tag-manager";
+import { SITE } from "@/lib/site-config";
 
 function NotFoundComponent() {
   return (
@@ -79,18 +80,18 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DJGIOVY57" },
-      { name: "description", content: "DJGIOVY57 — streamer e content creator su Twitch." },
+      { title: SITE.title },
+      { name: "description", content: SITE.description },
       { name: "author", content: "DJGIOVY57" },
       { name: "theme-color", content: "#090D0B" },
-      { property: "og:title", content: "DJGIOVY57" },
-      { property: "og:description", content: "DJGIOVY57 — streamer e content creator su Twitch." },
+      { property: "og:title", content: SITE.title },
+      { property: "og:description", content: SITE.description },
+      { property: "og:site_name", content: SITE.title },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@DJGIOVY57" },

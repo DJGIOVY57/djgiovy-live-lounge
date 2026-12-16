@@ -57,6 +57,15 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image:alt", content: `${SITE.title} — Streamer Affiliato di Twitch e content creator` },
     ],
     links: [{ rel: "canonical", href: SITE.url }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: SITE.title,
+        url: SITE.url,
+      }).replace(/</g, "\\u003c"),
+    }],
   }),
   component: Index,
 });
